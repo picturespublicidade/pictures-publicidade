@@ -1,0 +1,48 @@
+/* Tokens do site da Pictures.
+   Toda cor do site sai daqui: nenhum valor de cor solto no resto do CSS. */
+:root {
+  color-scheme: light;
+
+  /* Fundos */
+  --papel: #F3F0EB;          /* fundo principal */
+  --areia: #E5DFD5;          /* seções alternadas e rodapé */
+  --pedra: #DCD5C9;          /* quadros de imagem */
+  --branco: #FFFFFF;         /* balão do chat */
+
+  /* Linhas */
+  --linha: #CFC7BA;
+  --linha-forte: #B9B1A4;
+  --tracejado: #8C857A;
+
+  /* Texto */
+  --grafite: #2A2A26;        /* texto e botões */
+  --cinza: #5F5B54;          /* texto secundário */
+  --placeholder: #7A756C;
+
+  /* Laranjas */
+  --laranja-claro: #F8A78F;  /* botões, faixa, opção marcada, círculo do play (texto sempre em grafite) */
+  --laranja-logo: #F9795C;   /* sublinhado do menu, linha do campo em foco */
+  --laranja-vivo: #E8603F;   /* destaques em itálico, só a partir de 24 px */
+  --laranja-texto: #B4472E;  /* texto laranja pequeno, hover de link, contorno de foco */
+  --laranja-suave: #F5B09C;  /* palavras gigantes decorativas */
+
+  /* Pêssego */
+  --pessego: #F3CFC2;
+  --pessego-claro: #F1DCD3;
+  --texto-pessego: #6E4335;
+
+  /* Tipografia */
+  --fonte-titulo: "Fraunces", Georgia, serif;
+  --fonte-texto: "Archivo", "Helvetica Neue", Arial, sans-serif;
+
+  /* Medidas */
+  --largura: 1328px;
+  --margem: clamp(20px, 4vw, 56px);
+  --respiro: clamp(80px, 10vw, 150px);
+  --topo-fixo: 124px;
+  --canto: 6px;
+  --pilula: 999px;
+
+  /* Movimento */
+  --suave: cubic-bezier(.2, .7, .2, 1);
+}
