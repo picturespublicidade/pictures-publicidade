@@ -198,4 +198,14 @@
     // Ao voltar pelo histórico, o navegador pode repor os campos depois deste script.
     window.addEventListener("pageshow", () => setTimeout(atualizar));
   }
+
+  /* ---------- Medição: visitas (Web Analytics) e velocidade (Speed Insights) ----------
+     Os dois scripts são da própria Vercel e só existem no site publicado, que é https. */
+  if (location.protocol === "https:") {
+    ["insights", "speed-insights"].forEach((servico) => {
+      const script = document.createElement("script");
+      script.src = `/_vercel/${servico}/script.js`;
+      document.head.append(script);
+    });
+  }
 })();
