@@ -11,6 +11,7 @@
     }
   ],
   "redirects": [
+    { "source": "/identidade-visual/vaso-pronto", "destination": "/identidade-visual", "statusCode": 307 },
     { "source": "/portfolio", "destination": "/filmes", "statusCode": 301 },
     { "source": "/portfolio/(.*)", "destination": "/filmes", "statusCode": 301 }
   ]

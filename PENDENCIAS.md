@@ -4,7 +4,7 @@ O ID é o valor de `data-midia` no HTML. Os vídeos do player usam o mesmo ID em
 
 ## Mídia que falta
 
-Enquanto não chega, esses quadros mostram "Em breve" ou "em desenvolvimento".
+Enquanto não chega, o Vaso Pronto aparece com "Em breve" no Início e em Identidade visual, sem link.
 
 | ID | O que entra | Onde |
 |---|---|---|
@@ -25,7 +25,7 @@ Enquanto não chega, esses quadros mostram "Em breve" ou "em desenvolvimento".
 
 ## Textos que faltam
 
-- **Vaso Pronto:** o desafio e a solução (`identidade-visual/vaso-pronto.html`). Hoje há um aviso de projeto em desenvolvimento; o modelo do bloco está em `the-golden-grill.html`.
+- **Vaso Pronto:** o desafio e a solução. A página está guardada em `docs/vaso-pronto.html`, fora do ar; o modelo do bloco está em `the-golden-grill.html`. Para publicar: mova o arquivo para `public/identidade-visual/`, acerte o número em `?v=`, tire o redirecionamento de `vercel.json`, devolva os links nos cartões e o endereço em `sitemap.xml`.
 
 ## A confirmar
 
