@@ -8,15 +8,11 @@ Enquanto não chega, esses quadros mostram "Em breve" ou "em desenvolvimento".
 
 | ID | O que entra | Onde |
 |---|---|---|
-| `idv-vaso-pronto-quadrado` | Quadrado para o Início | 1:1 |
-| `idv-vaso-pronto-capa` | Imagem principal, com o assunto no centro | 3:2 (Identidade visual) e 16:9 (página do projeto) |
+| `idv-vaso-pronto-capa` | Imagem principal, com o assunto no centro | 3:2 (Início e Identidade visual) e 16:9 (página do projeto) |
 | `idv-vaso-pronto-logo` | Logo e símbolo | 16:9 |
 | `idv-vaso-pronto-paleta` | Paleta e tipografia | 1:1 |
 | `idv-vaso-pronto-aplicacao` | Uma aplicação | 1:1 |
 | `idv-vaso-pronto-uso` | Aplicação em uso | 21:9 |
-| `foto-bastidores` | Bastidores, em preto e branco | Fechamento do Início |
-| `foto-set` | Set de filmagem, em preto e branco | Fechamento de Filmes |
-| `foto-marca` | Marca aplicada, em preto e branco | Fechamento de Identidade visual |
 
 ## Provisório
 
@@ -30,7 +26,6 @@ Enquanto não chega, esses quadros mostram "Em breve" ou "em desenvolvimento".
 ## Textos que faltam
 
 - **Vaso Pronto:** o desafio e a solução (`identidade-visual/vaso-pronto.html`). Hoje há um aviso de projeto em desenvolvimento; o modelo do bloco está em `the-golden-grill.html`.
-- **Terceiro projeto:** aparece como "Novo projeto" (`index.html`, `identidade-visual.html`).
 
 ## A confirmar
 

@@ -236,7 +236,6 @@ button:focus-visible {
 .quadro--3x2 { aspect-ratio: 3 / 2; }
 .quadro--1x1 { aspect-ratio: 1 / 1; }
 .quadro--4x5 { aspect-ratio: 4 / 5; }
-.quadro--foto { min-height: 24rem; }
 
 .quadro img,
 .quadro video {
@@ -263,22 +262,9 @@ button:focus-visible {
   text-transform: uppercase;
 }
 .reserva--maior { font-size: 13px; }
-.reserva--pb { filter: grayscale(1); }
 .reserva--areia { background: var(--areia); }
 .reserva--pessego { background: var(--pessego); color: var(--texto-pessego); }
 .reserva--pessego-claro { background: var(--pessego-claro); }
-
-.em-breve {
-  display: grid;
-  place-items: center;
-  border: 1px dashed var(--tracejado);
-  background: transparent;
-  color: var(--cinza);
-  font-size: 12px;
-  letter-spacing: .16em;
-  text-transform: uppercase;
-}
-.em-breve--cheio { background: var(--areia); }
 
 .zoom .reserva,
 .zoom img,
@@ -500,9 +486,10 @@ button:focus-visible {
 a.marca:hover { color: var(--grafite); }
 .marca__legenda {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: 16px;
+  gap: 4px 16px;
 }
 
 /* ---------- Topo das páginas Filmes e Identidade visual ---------- */
@@ -628,14 +615,13 @@ a.marca:hover { color: var(--grafite); }
 /* ---------- Fechamento das páginas ---------- */
 .secao--fecho { padding: clamp(96px, 11vw, 160px) var(--margem); }
 .secao--fecho-inicio { padding: var(--respiro) var(--margem); }
-.secao--fecho-inicio .quadro--foto { min-height: 26rem; }
 .fecho {
-  display: grid;
-  grid-template-columns: 1fr 1.15fr;
-  gap: clamp(32px, 5vw, 72px);
-  align-items: stretch;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px clamp(32px, 5vw, 72px);
 }
-.fecho__textos { display: flex; flex-direction: column; justify-content: space-between; gap: 40px; text-align: right; }
 .fecho__titulo {
   font-stretch: 62%;
   font-weight: 900;
@@ -645,7 +631,7 @@ a.marca:hover { color: var(--grafite); }
   text-transform: uppercase;
 }
 .secao--fecho-inicio .fecho__titulo { font-size: clamp(4rem, 8.6vw, 8.25rem); }
-.fecho__acao { display: flex; flex-direction: column; align-items: flex-end; gap: 22px; }
+.fecho__acao { display: flex; flex-direction: column; align-items: flex-start; gap: 22px; }
 .fecho__acao p { max-width: 26rem; font-size: 1.15rem; line-height: 1.6; }
 
 /* ---------- Contato ---------- */
@@ -863,8 +849,7 @@ html:has(.player[open]) { overflow: hidden; }
 
   .capa__showreel { aspect-ratio: 1 / 1; }
   .sobre,
-  .projeto,
-  .fecho { grid-template-columns: 1fr; }
+  .projeto { grid-template-columns: 1fr; }
   .sobre__titulo { writing-mode: horizontal-tb; transform: none; }
   .diferencial { grid-template-columns: 44px 1fr; }
   .diferencial__texto { grid-column: 2; }
@@ -882,7 +867,6 @@ html:has(.player[open]) { overflow: hidden; }
   .topo { column-gap: 16px; }
   .logo img { height: 36px; }
   .menu { gap: 12px; justify-content: space-between; }
-  .fecho { grid-template-columns: minmax(0, 1fr); }
   .secao--fecho-inicio .fecho__titulo { font-size: 3.4rem; }
 }
 

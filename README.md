@@ -36,8 +36,8 @@ PENDENCIAS.md                mídia e textos que faltam
 - **Imagem:** troque a `<div class="reserva" data-midia="ID">` por um `<img>` ou `<video>`. Use WebP em duas ou três larguras, com `srcset`, `width` e `height`, como em `the-golden-grill.html`. O quadro em volta já define a proporção e o encaixe.
 - **Troca de vídeo ou imagem que já está no ar:** use um nome de arquivo novo (ex.: `showreel-3-1080p.mp4`) e atualize o endereço no HTML e em `midia.js`. O navegador guarda o antigo por 30 dias.
 - **Cabeçalho e rodapé:** são iguais em todas as páginas. Mudou em uma, mude em todas; a única diferença é o link da página atual no menu, que leva `aria-current` e fica sem a classe `traco`.
-- **CSS ou JS:** depois de alterar, aumente o número em `?v=5` nos links de todas as páginas. O navegador guarda esses arquivos por 30 dias e só busca os novos quando o número muda.
-- **Projeto novo de identidade:** copie `identidade-visual/the-golden-grill.html` e troque os textos, as imagens com seus `alt`, as metas, o `canonical` e o `og:url`. Depois troque o cartão "Em breve" por um link no Início e em Identidade visual, o atalho no topo de Identidade visual e o link "Próximo projeto" das páginas de projeto, e atualize `sitemap.xml`.
+- **CSS ou JS:** depois de alterar, aumente o número em `?v=6` nos links de todas as páginas. O navegador guarda esses arquivos por 30 dias e só busca os novos quando o número muda.
+- **Projeto novo de identidade:** copie `identidade-visual/the-golden-grill.html` e troque os textos, as imagens com seus `alt`, as metas, o `canonical` e o `og:url`. Depois acrescente o cartão no Início e em Identidade visual, o atalho no topo de Identidade visual e o link "Próximo projeto" das páginas de projeto, e atualize `sitemap.xml`.
 
 ## Publicação
 
