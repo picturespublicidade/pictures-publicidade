@@ -113,6 +113,13 @@
     });
     // A tecla ESC também passa por aqui: o <dialog> fecha sozinho e dispara "close".
     player.addEventListener("close", () => {
+      // Tirar o vídeo da página não interrompe o download; esvaziar e recarregar, sim.
+      const filme = tela.querySelector("video");
+      if (filme) {
+        filme.pause();
+        filme.replaceChildren();
+        filme.load();
+      }
       tela.replaceChildren();
       botaoDeOrigem?.focus();
       atualizarLoop();
