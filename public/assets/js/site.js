@@ -88,12 +88,24 @@
     const fechar = player.querySelector(".player__fechar");
     let botaoDeOrigem = null;
 
+    // Tirar o vídeo da página não interrompe o download; esvaziar e recarregar, sim.
+    function esvaziar() {
+      const filme = tela.querySelector("video");
+      if (filme) {
+        filme.pause();
+        filme.replaceChildren();
+        filme.load();
+      }
+      tela.replaceChildren();
+    }
+
     function abrir(botao) {
       const video = MIDIA[botao.dataset.video];
       if (!video) return;
       botaoDeOrigem = botao;
       tela.classList.toggle("player__tela--vertical", video.formato === "9:16");
-      tela.replaceChildren(criarConteudo(video));
+      esvaziar();
+      tela.append(criarConteudo(video));
       credito.textContent = video.credito;
       player.setAttribute("aria-label", video.titulo);
       player.showModal();
@@ -113,14 +125,9 @@
     });
     // A tecla ESC também passa por aqui: o <dialog> fecha sozinho e dispara "close".
     player.addEventListener("close", () => {
-      // Tirar o vídeo da página não interrompe o download; esvaziar e recarregar, sim.
-      const filme = tela.querySelector("video");
-      if (filme) {
-        filme.pause();
-        filme.replaceChildren();
-        filme.load();
-      }
-      tela.replaceChildren();
+      // O aviso chega depois do fechamento: se outro filme já abriu, não mexe nele.
+      if (player.open) return;
+      esvaziar();
       botaoDeOrigem?.focus();
       atualizarLoop();
     });
