@@ -22,26 +22,42 @@
     dadosEmpresa.textContent = JSON.stringify(dados);
   }
 
-  /* ---------- Loop da capa ----------
-     Só o pôster carrega com a página. O vídeo toca enquanto a capa está na tela e o player
-     está fechado; com economia de dados ou movimento reduzido, fica só o pôster. */
+  /* ---------- Vídeo mudo na página ----------
+     A capa do Início e a animação de projeto. Só o pôster carrega com a página. O vídeo toca
+     enquanto está na tela e o player está fechado; com economia de dados ou movimento reduzido,
+     fica só o pôster. Sem `loop`, ele espera metade do quadro aparecer e toca uma vez por visita. */
   const loop = document.querySelector("[data-loop]");
   const semMovimento = window.matchMedia("(prefers-reduced-motion: reduce)");
   let capaVisivel = false;
 
   function atualizarLoop() {
     if (!loop) return;
-    const pode = capaVisivel && !semMovimento.matches && !navigator.connection?.saveData;
-    if (pode && !document.querySelector(".player[open]")) loop.play().catch(() => {});
-    else loop.pause();
+    const parado = semMovimento.matches || Boolean(navigator.connection?.saveData);
+    // Sem movimento automático, a animação de projeto ganha controles para quem quiser assistir.
+    if (!loop.loop) loop.controls = parado;
+    const livre = capaVisivel && !document.querySelector(".player[open]");
+    if (livre && !parado) loop.play().catch(() => {});
+    else if (!livre || loop.loop) loop.pause();
   }
 
   if (loop) {
-    new IntersectionObserver(([capa]) => {
-      capaVisivel = capa.isIntersecting;
+    const minimo = loop.loop ? 0 : 0.5;
+    new IntersectionObserver((registros) => {
+      const { isIntersecting, intersectionRatio } = registros.at(-1);
+      capaVisivel = isIntersecting && intersectionRatio >= minimo;
       atualizarLoop();
-    }).observe(loop);
-    semMovimento.addEventListener("change", atualizarLoop);
+    }, { threshold: minimo }).observe(loop);
+    semMovimento.addEventListener("change", () => {
+      loop.pause();
+      atualizarLoop();
+    });
+    // A animação começa vazia: o pôster fica atrás e se dissolve, em vez de sumir de repente.
+    if (!loop.loop) {
+      loop.parentElement.style.background = `url("${loop.poster}") center / cover`;
+      loop.addEventListener("playing", () => {
+        if (!loop.controls) loop.animate([{ opacity: 0 }, { opacity: 1 }], 500);
+      }, { once: true });
+    }
   }
 
   /* ---------- Player ---------- */
